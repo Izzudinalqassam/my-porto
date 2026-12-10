@@ -1,5 +1,11 @@
 # History
 
+## 2026-12-10 23:40 — Add Tech Stack icon strip to Hero section
+- **Status:** done
+- **Diubah:** `src/components/sections/HeroSection.jsx` — menambahkan komponen `TechStackStrip` berisi 12 ikon Devicon (Linux, Ubuntu, Red Hat Enterprise Linux, Docker, Ansible, Git, Python, Prometheus, Grafana, PostgreSQL, MySQL, Google Cloud) di bawah tombol CTA Hero sesuai GitHub profile overview.
+- **Blocker:** none
+- **Last State / Next Step:** Build terverifikasi; perlu `git commit`/`push` dan `npm run deploy` agar tayang di `gh-pages`.
+
 ## 2026-12-10 23:28 — Replace Projects section with live GitHub repositories
 - **Status:** done
 - **Diubah:** `src/data/projects.js`, `src/services/github.js`, `src/components/sections/ProjectsSection.jsx`, `SYSTEM_MAP.md` — menghapus proyek statis lama (`Izzudin-API-Codeigniter4`, dll.) dan menggantinya dengan live fetch public GitHub repos (`api.github.com/users/Izzudinalqassam/repos`) + filter bahasa + fallback snapshot 23 repo publik terbaru.

@@ -4,12 +4,99 @@
  * Dependensi: framer-motion, lucide-react, hooks/useAnimations
  * Main Functions: HeroSection
  * Side Effects: None
- * Last Updated: 2026-12-10 (sync dengan CV terbaru)
+ * Last Updated: 2026-12-10 (added GitHub-style Tech Stack icon strip)
  */
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Download, Github, Linkedin, MapPin, ChevronDown } from 'lucide-react';
 import { useTypewriter, useCountUp } from '../../hooks/useAnimations';
+
+const TECH_STACK = [
+  { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg' },
+  { name: 'Ubuntu', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ubuntu/ubuntu-original.svg' },
+  { name: 'Red Hat Enterprise Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redhat/redhat-original.svg' },
+  { name: 'Docker', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
+  { name: 'Ansible', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg' },
+  { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg' },
+  { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg' },
+  { name: 'Prometheus', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg' },
+  { name: 'Grafana', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg' },
+  { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
+  { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
+  { name: 'Google Cloud', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg' },
+];
+
+/* ---- GitHub-style Tech Stack icon strip ---- */
+function TechStackStrip() {
+  const [hoveredTech, setHoveredTech] = useState(null);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.75 }}
+      style={{ marginBottom: '2rem' }}
+    >
+      <div style={{
+        fontFamily: "'JetBrains Mono', monospace",
+        fontSize: '0.72rem',
+        color: '#475569',
+        marginBottom: '0.65rem',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '6px'
+      }}>
+        <span>// tech_stack</span>
+        {hoveredTech && (
+          <span style={{ color: '#00d68f' }}>› {hoveredTech}</span>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+        {TECH_STACK.map((tech) => {
+          const isHovered = hoveredTech === tech.name;
+          return (
+            <motion.div
+              key={tech.name}
+              whileHover={{ y: -3, scale: 1.08 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 20 }}
+              onMouseEnter={() => setHoveredTech(tech.name)}
+              onMouseLeave={() => setHoveredTech(null)}
+              title={tech.name}
+              aria-label={tech.name}
+              style={{
+                width: '44px',
+                height: '44px',
+                borderRadius: '8px',
+                background: 'rgba(17, 27, 46, 0.72)',
+                border: isHovered
+                  ? '1px solid rgba(0, 214, 143, 0.45)'
+                  : '1px solid rgba(255, 255, 255, 0.08)',
+                boxShadow: isHovered ? '0 4px 16px rgba(0, 214, 143, 0.14)' : 'none',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                backdropFilter: 'blur(4px)',
+                transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                cursor: 'default'
+              }}
+            >
+              <img
+                src={tech.icon}
+                alt={tech.name}
+                width={26}
+                height={26}
+                loading="lazy"
+                style={{ width: '26px', height: '26px', objectFit: 'contain' }}
+              />
+            </motion.div>
+          );
+        })}
+      </div>
+    </motion.div>
+  );
+}
 
 /* ---- Animated ambient blobs (CSS-only, GPU) ---- */
 const AmbientBlobs = () => (
@@ -245,7 +332,7 @@ const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
-          style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '2.5rem' }}
+          style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '2rem' }}
         >
           <motion.a
             href="#contact"
@@ -284,6 +371,9 @@ const HeroSection = () => {
             <Linkedin size={14} /> LinkedIn
           </motion.a>
         </motion.div>
+
+        {/* Tech Stack Icons */}
+        <TechStackStrip />
 
         {/* Location */}
         <motion.div
