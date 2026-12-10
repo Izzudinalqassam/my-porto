@@ -1,103 +1,80 @@
 # IZZUDIN ALQASSAM
-**Fresh Graduated IT Professional**
+**TechOps Engineer | Linux System Administration | DevOps**
 
-[![Location](https://img.shields.io/badge/Location-South%20Jakarta%2C%20DKI%20Jakarta-blue)](https://maps.google.com)
-[![Phone](https://img.shields.io/badge/Phone-0856--9326--8094-green)](tel:+6285693268094)
-[![Email](https://img.shields.io/badge/Email-izzudin.alqa%40gmail.com-red)](mailto:izzudin.alqa@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-Izzudinalqassam-black)](https://github.com/Izzudinalqassam)
+South Jakarta, Indonesia | 0856-9326-8094 | [izzudin.alqa@gmail.com](mailto:izzudin.alqa@gmail.com) | [github.com/Izzudinalqassam](https://github.com/Izzudinalqassam)
 
 ---
 
-## 👤 Professional Summary
+## Summary
 
-Fresh graduated IT Professional with nearly 3 years of experience across software development, system administration, technical operations, and IT support[cite: 3]. Skilled in Linux and Windows administration, web application development, database management, application deployment, troubleshooting, and production support[cite: 3]. Hands-on experience with Docker, PostgreSQL, MySQL, networking, and IoT-based systems, with a strong ability to adapt across diverse technology environments[cite: 3].
-
----
-
-## 💼 Professional Experience
-
-### **PT Nodeflux Teknologi Indonesia**  
-*TechOps Engineer - Contract* | *February 2025 - Present* | *South Jakarta, Indonesia*[cite: 3]
-
-* **Infrastructure & Server Management:** Manage and maintain 100+ Linux production servers across diverse client environments, ensuring 99.9% infrastructure stability, performance, and operational reliability[cite: 3].
-* **Process Automation:** Automated provisioning and deployment workflows for 50+ Docker-based services using Ansible, minimizing manual intervention and establishing strict configuration consistency[cite: 3].
-* **Database & Solution Administration:** Administer production PostgreSQL databases and deploy AI/computer vision solutions using Docker containers, executing backup validation, query monitoring, and user access management[cite: 3].
-* **Observability & Monitoring:** Implemented centralized monitoring and observability frameworks for 100+ infrastructure and application components using Prometheus, Grafana, and SigNoz to enable proactive anomaly detection[cite: 3].
-* **Incident & Risk Management:** Monitor system logs and workloads to conduct root-cause analysis (RCA) on production incidents, providing 24/7 operational support to minimize client service disruptions[cite: 3].
-* **Key Achievement:** Successfully automated deployment workflows for 20+ multi-container Docker services using Ansible, establishing strict configuration consistency and significantly reducing manual deployment cycles across 100+ production servers[cite: 3].
-
-### **PT Jababeka, Tbk**  
-*IT Programmer - Internship* | *September 2024 - January 2025* | *Cikarang, Indonesia*[cite: 3]
-
-* **System Architecture & Development:** Architected a web-based workforce attendance and vehicle tracking system using PHP, MySQL, and ESP8266 microcontrollers, reducing manual data entry workloads by approximately 50%[cite: 3].
-* **Data Integration & IoT:** Engineered a relational MySQL database with 10+ optimized tables to synchronize real-time RFID transaction logs and monitor check-ins for 100+ personnel[cite: 3].
-* **Process Optimization:** Designed and implemented an internal Environment, Health, and Safety (EHS) management system, streamlining reporting workflows and cutting administrative overhead by 50%[cite: 3].
-* **Technical Documentation:** Formulated over 20 pages of exhaustive technical documentation covering system architecture, database design, and operational deployment guidelines[cite: 3].
-* **Key Achievement:** Spearheaded the development of a web-based IoT attendance and vehicle tracking system, directly reducing manual administrative data entry workloads by approximately 50% for 100+ on-site personnel[cite: 3].
-
-### **Universitas Bina Sarana Informatika**  
-*Technical Support - Internship* | *May 2024 - September 2024* | *Cikarang, Indonesia*[cite: 3]
-
-* **Operations Support:** Prepared, verified, and maintained campus computer labs and classroom technical setups weekly, ensuring seamless readiness for dozens of academic staff[cite: 3].
-* **Incident Management:** Responded to real-time technical disruptions during live classes and campus events, rapidly resolving hardware, networking, or audio-visual issues within minutes[cite: 3].
-
-### **PT Kinema Systrans Multimedia (Infinite Learning)**  
-*IBM Cloud & Cyber Security - Internship* | *August 2023 - January 2024* | *Online, Indonesia*[cite: 3]
-
-* **System Administration:** Assisted in administering Red Hat Enterprise Linux (RHEL) virtual machines, configuring user access rights, directory permissions, and core service setups under supervision[cite: 3].
-* **Security Monitoring & Compliance:** Conducted security monitoring and log analysis using IBM QRadar to detect potential network anomalies, while applying basic firewall rules to secure test environments[cite: 3].
-* **Key Achievement:** Recognized as the Most Active Student with the Highest Academic Performance[cite: 3].
-
-### **PT Prima Unggul Persada**  
-*IT Support - Internship* | *May 2024 - September 2024* | *Cikarang, Indonesia*[cite: 3]
-
-* **Technical Support & Troubleshooting:** Resolved hardware, software, and basic connectivity issues for office users, maintaining workstation readiness across targeted departments[cite: 3].
-* **Helpdesk Operations:** Assisted in processing daily technical helpdesk requests, troubleshooting common user problems, and escalating critical issues to senior engineers[cite: 3].
-* **Data Maintenance & Compliance:** Executed routine preventive maintenance checks and assisted with standard data backup workflows in strict accordance with IT security guidelines[cite: 3].
+TechOps Engineer managing 100+ Linux production servers, automating Docker deployments with Ansible, administering PostgreSQL and monitoring with Prometheus, Grafana and SigNoz. Seeking DevOps, Site Reliability Engineering, Cloud Operations, System Administration or IT Operations roles.
 
 ---
 
-## 🎓 Education & Programs
+## Education
 
-### **#JuaraGCP Season 12**  
-*Google Cloud AI Study Jam* | *Jan 2026 - March 2026* | [Verify Badges](https://credly.com/users/izzudin-al-qassam)[cite: 3]
+### **Bachelor's Degree (S1) in Information Technology** — GPA 4.00
+*Universitas Bina Sarana Informatika* | *Dec 2025* | *Cikarang*
 
-* Participated in a structured self-paced learning program focused on AI, Machine Learning, Data, and Security using Google Cloud Platform[cite: 3].
-* Completed hands-on labs using Gemini, Vertex AI, and Agent Development Kit (ADK) to build and deploy AI-driven solutions on Google Cloud[cite: 3].
-* Earned 10+ Google Cloud badges (including 6+ skill badges) by completing real-world scenarios and guided labs[cite: 3].
-
-### **Universitas Bina Sarana Informatika**  
-*Bachelor Degree (S1) in Information Technology* | *Sept 2021 - Dec 2025* | **GPA: 4.00 / 4.00**[cite: 3]
-
-* **Thesis:** Perancangan Sistem Monitoring Karyawan Secara Real Time Berbasis IOT dan Website Pada PT Jababeka&Co Site PT Bekasi Power[cite: 3].
-* **Activities:** Selected for and successfully completed two Kampus Merdeka MSIB cohorts (Batch 5 & 7), specializing in system administration, cloud computing, cybersecurity, and full-stack web development[cite: 3].
+- Thesis: Design of a real-time IoT and web-based employee monitoring system at PT Jababeka & Co
+- Completed two Kampus Merdeka MSIB programs (Batch 5 and 7) in system administration, cloud computing, cybersecurity and web development
 
 ---
 
-## 📜 Certifications
+## Experience
 
-* 🏅 **Network Administrator Madya** — *Badan Nasional Sertifikasi Profesi (BNSP)* [2023 - 2028][cite: 3]
-* 🏅 **Pengembang Perangkat Lunak** — *Badan Nasional Sertifikasi Profesi (BNSP)* [2024 - 2029][cite: 3]
-* 🏅 **PCAP - Programming Essentials in Python** — *Cisco Networking Academy*[cite: 3]
+### **TechOps Engineer (Contract)**
+*PT Nodeflux Teknologi Indonesia* | *Feb 2025 – Present* | *South Jakarta*
+
+- Automated deployment of 20+ multi-container Docker services with Ansible, replacing manual steps and keeping configuration consistent across servers
+- Implemented centralized monitoring for 100+ infrastructure and application components with Prometheus, Grafana and SigNoz, enabling proactive anomaly detection
+- Maintained 100+ Linux production servers across client environments, ensuring stability and reliability
+- Resolved production incidents through root-cause analysis of system logs and workload metrics, providing 24/7 operational support to minimize client service disruption
+- Validated backups, monitored queries and managed user access for production PostgreSQL databases
+- Deployed AI and computer vision solutions using Docker containers
+
+### **IT Programmer (Internship)**
+*PT Jababeka Tbk* | *Sep 2024 – Jan 2025* | *Cikarang*
+
+- Built a web-based attendance and vehicle tracking system with PHP, MySQL, ESP8266 and RFID for 100+ personnel, cutting manual data entry by about 50%
+- Designed a MySQL database of 10+ tables to synchronize real-time RFID transaction logs
+- Developed an internal Environment, Health and Safety (EHS) reporting system
+- Wrote 20+ pages of technical documentation on system architecture, database design and deployment
+
+### **IT Support (Internship)**
+*PT Prima Unggul Persada* | *May 2024 – Sep 2024* | *Cikarang*
+
+- Resolved hardware, software and basic connectivity issues for office users
+- Processed daily helpdesk requests and escalated critical issues to senior engineers
+- Performed routine preventive maintenance and supported data backups following IT security guidelines
+
+### **Technical Support (Internship)**
+*Universitas Bina Sarana Informatika* | *May 2024 – Sep 2024* | *Cikarang*
+
+- Prepared and maintained campus computer labs and classroom technical setups weekly
+- Resolved hardware, networking and audio-visual issues during live classes and campus events
+
+### **IBM Cloud and Cyber Security (Internship)**
+*PT Kinema Systrans Multimedia (Infinite Learning)* | *Aug 2023 – Jan 2024* | *Remote*
+
+- Configured user access, permissions and core services on RHEL virtual machines under supervision
+- Monitored security events and logs with IBM QRadar; applied basic firewall rules in test environments
+- Earned recognition as Most Active Student with the Highest Academic Performance
 
 ---
 
-## 🛠 Technical Skills
+## Skills
 
-| Category | Skills |
-| :--- | :--- |
-| **Operating Systems** | Linux (Ubuntu, RHEL), Windows Administration, User & Permission Management[cite: 3] |
-| **DevOps & Automation** | Docker, Docker Compose, Ansible, Git[cite: 3] |
-| **Monitoring & Observability**| Prometheus, Grafana, SigNoz, Node Exporter, Log & Root-Cause Analysis[cite: 3] |
-| **Databases** | PostgreSQL, MySQL, Relational Database Design, SQL Development[cite: 3] |
-| **Programming** | PHP, Python, JavaScript, REST APIs[cite: 3] |
-| **Cloud & Infrastructure** | AWS (Fundamental), IBM Cloud, Virtual Machine Provisioning[cite: 3] |
-| **Networking & Security** | TCP/IP, MikroTik, Cisco Packet Tracer, IBM QRadar, Firewall Configuration[cite: 3] |
-| **IoT & Embedded Systems** | ESP8266, RFID Integration[cite: 3] |
+- **Core Skills:** Troubleshooting and Problem Solving, Root-Cause Analysis (RCA), Incident Response, Infrastructure Automation, Monitoring and Observability, Linux Administration, Containerization
+- **DevOps and Development:** Docker, Docker Compose, Ansible, Git, Python, PHP, Claude Code
+- **Monitoring and Databases:** Prometheus, Grafana, SigNoz, Node Exporter, PostgreSQL, MySQL
+- **Cloud, Networking and Security:** AWS (Fundamental), IBM Cloud, Google Cloud, MikroTik, IBM QRadar
 
 ---
 
-## 🗣 Languages
+## Certifications
 
-* **Indonesian:** Native / First Language[cite: 3]
-* **English:** Professional Working Proficiency[cite: 3]
+- **Network Administrator Madya**, BNSP (2023 – 2028)
+- **Pengembang Perangkat Lunak (Software Developer)**, BNSP (2024 – 2029)
+- **PCAP: Programming Essentials in Python**, Cisco Networking Academy
+- **Juara GCP Season 12**, Google Cloud (Jan 2026 – Mar 2026): hands-on labs with Gemini, Vertex AI and Agent Development Kit; 10+ badges including 6+ skill badges. [credly.com/users/izzudin-al-qassam](https://credly.com/users/izzudin-al-qassam)

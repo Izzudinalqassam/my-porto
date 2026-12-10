@@ -4,33 +4,33 @@
  * Dependensi: framer-motion, lucide-react, hooks/useAnimations
  * Main Functions: AboutSection
  * Side Effects: DOM mousemove listeners per card
- * Last Updated: 2026-06-26 (added 3D tilt on competency cards, counter metrics, stagger)
+ * Last Updated: 2026-12-10 (sync dengan CV terbaru)
  */
 
 import { motion } from 'framer-motion';
-import { Server, Cloud, Shield, Code, Activity, Award, CheckCircle2 } from 'lucide-react';
+import { Server, Cloud, Code, Activity, ExternalLink } from 'lucide-react';
 import { useTilt, useCountUp } from '../../hooks/useAnimations';
 
 const competencies = [
   {
-    icon: Server, title: 'Infrastructure & DevOps',
-    items: ['Linux (Ubuntu, RHEL)', 'Docker & Compose', 'Ansible Automation', 'CI/CD Pipelines'],
+    icon: Server, title: 'Core Operations & Linux',
+    items: ['Linux Administration', 'Containerization', 'Infrastructure Automation', 'RCA & Incident Response'],
     accent: '#00d68f'
   },
   {
-    icon: Activity, title: 'Monitoring & Observability',
-    items: ['Prometheus', 'Grafana', 'SigNoz', 'Log & RCA Analysis'],
+    icon: Code, title: 'DevOps & Development',
+    items: ['Docker & Docker Compose', 'Ansible & Git', 'Python & PHP', 'Claude Code'],
+    accent: '#f59e0b'
+  },
+  {
+    icon: Activity, title: 'Monitoring & Databases',
+    items: ['Prometheus & Grafana', 'SigNoz & Node Exporter', 'PostgreSQL Administration', 'MySQL Database Design'],
     accent: '#3b7cf7'
   },
   {
-    icon: Shield, title: 'Security & Operations',
-    items: ['IBM QRadar', 'Firewall Config', 'System Hardening', 'Incident Response'],
+    icon: Cloud, title: 'Cloud, Network & Security',
+    items: ['AWS (Fundamental) & Google Cloud', 'IBM Cloud & RHEL', 'MikroTik Networking', 'IBM QRadar & Firewall Rules'],
     accent: '#7c3aed'
-  },
-  {
-    icon: Code, title: 'Development & Database',
-    items: ['PHP, Python, JS', 'PostgreSQL, MySQL', 'REST APIs', 'IoT & ESP8266'],
-    accent: '#f59e0b'
   },
 ];
 
@@ -152,11 +152,10 @@ const AboutSection = () => {
           <p style={{
             fontSize: '0.95rem', color: '#94a3b8', lineHeight: 1.8, marginBottom: '1.5rem'
           }}>
-            Fresh graduated IT Professional with nearly 3 years of experience across software development,
-            system administration, technical operations, and IT support. Skilled in Linux and Windows
-            administration, web application development, database management, application deployment,
-            troubleshooting, and production support. Hands-on experience with Docker, PostgreSQL, MySQL,
-            networking, and IoT-based systems.
+            TechOps Engineer managing 100+ Linux production servers, automating Docker deployments
+            with Ansible, administering PostgreSQL, and monitoring with Prometheus, Grafana, and SigNoz.
+            Seeking DevOps, Site Reliability Engineering, Cloud Operations, System Administration,
+            or IT Operations roles.
           </p>
 
           {/* Animated metric grid */}
@@ -165,10 +164,10 @@ const AboutSection = () => {
             gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
             gap: '1rem'
           }}>
-            <MetricCard target={99} suffix=".9%" label="System uptime maintained" />
-            <MetricCard target={70} suffix="%" label="Reduction in manual config time" />
-            <MetricCard target={100} suffix="+" label="Production servers managed" />
-            <MetricCard target={60} suffix="%" label="Faster incident response" />
+            <MetricCard target={100} suffix="+" label="Linux production servers managed" />
+            <MetricCard target={100} suffix="+" label="Components monitored centrally" />
+            <MetricCard target={20} suffix="+" label="Docker services automated with Ansible" />
+            <MetricCard metric="24/7" label="Production incident & RCA support" />
           </div>
         </motion.div>
 
@@ -208,31 +207,77 @@ const AboutSection = () => {
           </span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
             {[
-              { name: 'Network Administrator Madya', issuer: 'BNSP', year: '2023–2028' },
-              { name: 'Pengembang Perangkat Lunak', issuer: 'BNSP', year: '2024–2029' },
-              { name: 'PCAP — Python Essentials', issuer: 'Cisco', year: '2024' },
-            ].map((cert, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ scale: 1.04, y: -2 }}
-                style={{
-                  padding: '8px 14px',
-                  background: 'rgba(59, 124, 247, 0.07)',
-                  border: '1px solid rgba(59, 124, 247, 0.15)',
-                  borderRadius: '6px', cursor: 'default'
-                }}
-              >
-                <div style={{ fontSize: '0.82rem', fontWeight: 600, color: '#e2e8f0' }}>{cert.name}</div>
-                <div style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: '0.68rem', color: '#60a5fa'
-                }}>{cert.issuer} · {cert.year}</div>
-              </motion.div>
-            ))}
+              { name: 'Network Administrator Madya', issuer: 'BNSP', period: '2023 – 2028' },
+              { name: 'Pengembang Perangkat Lunak (Software Developer)', issuer: 'BNSP', period: '2024 – 2029' },
+              { name: 'PCAP: Programming Essentials in Python', issuer: 'Cisco Networking Academy', period: null },
+              {
+                name: 'Juara GCP Season 12',
+                issuer: 'Google Cloud',
+                period: 'Jan 2026 – Mar 2026',
+                detail: 'Gemini, Vertex AI & ADK · 10+ badges (6+ skill badges)',
+                href: 'https://credly.com/users/izzudin-al-qassam'
+              },
+            ].map((cert, i) => {
+              const cardStyle = {
+                padding: '10px 14px',
+                background: 'rgba(59, 124, 247, 0.07)',
+                border: '1px solid rgba(59, 124, 247, 0.15)',
+                borderRadius: '6px',
+                cursor: cert.href ? 'pointer' : 'default',
+                textDecoration: 'none',
+                display: 'block'
+              };
+              const metaText = cert.period ? `${cert.issuer} · ${cert.period}` : cert.issuer;
+              const inner = (
+                <>
+                  <div style={{
+                    fontSize: '0.82rem', fontWeight: 600, color: '#e2e8f0',
+                    display: 'flex', alignItems: 'center', gap: '6px'
+                  }}>
+                    <span>{cert.name}</span>
+                    {cert.href && <ExternalLink size={11} color="#60a5fa" />}
+                  </div>
+                  <div style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '0.68rem', color: '#60a5fa'
+                  }}>{metaText}</div>
+                  {cert.detail && (
+                    <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '3px' }}>
+                      {cert.detail}
+                    </div>
+                  )}
+                </>
+              );
+
+              return cert.href ? (
+                <motion.a
+                  key={i}
+                  href={cert.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  style={cardStyle}
+                >
+                  {inner}
+                </motion.a>
+              ) : (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  whileHover={{ scale: 1.04, y: -2 }}
+                  style={cardStyle}
+                >
+                  {inner}
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
       </div>

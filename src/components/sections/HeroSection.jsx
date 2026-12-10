@@ -4,7 +4,7 @@
  * Dependensi: framer-motion, lucide-react, hooks/useAnimations
  * Main Functions: HeroSection
  * Side Effects: None
- * Last Updated: 2026-06-26 (added typewriter, count-up, scan line, orbit blobs)
+ * Last Updated: 2026-12-10 (sync dengan CV terbaru)
  */
 
 import { motion } from 'framer-motion';
@@ -113,10 +113,10 @@ const HeroSection = () => {
 
   const roleText = useTypewriter([
     'TechOps Engineer',
-    'DevOps Enthusiast',
-    'System Administrator',
+    'Linux System Administration',
+    'DevOps & SRE',
     'Infrastructure Automation',
-    'Linux & Docker Expert',
+    'Monitoring & Observability',
   ], 65);
 
   return (
@@ -220,9 +220,9 @@ const HeroSection = () => {
             marginBottom: '2rem'
           }}
         >
-          Fresh graduated IT Professional with nearly 3 years of experience in
-          Linux server management, Docker automation, and infrastructure monitoring.
-          Currently managing 100+ production servers at Nodeflux.
+          TechOps Engineer managing 100+ Linux production servers, automating
+          Docker deployments with Ansible, administering PostgreSQL, and
+          monitoring with Prometheus, Grafana, and SigNoz.
         </motion.p>
 
         {/* Animated Stats */}
@@ -234,10 +234,10 @@ const HeroSection = () => {
             display: 'flex', gap: '12px', marginBottom: '2.5rem', flexWrap: 'wrap'
           }}
         >
-          <StatBox target={100} suffix="+" label="Servers Managed" />
-          <StatBox target={50} suffix="+" label="Docker Services" />
+          <StatBox target={100} suffix="+" label="Linux Servers" />
+          <StatBox target={20} suffix="+" label="Docker Services" />
+          <StatBox target={100} suffix="+" label="Monitored Components" />
           <StatBox value="4.00" label="GPA / 4.00" />
-          <StatBox target={3} suffix="+" label="Years Exp" />
         </motion.div>
 
         {/* CTA Buttons */}

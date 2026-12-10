@@ -4,7 +4,7 @@
  * Dependensi: framer-motion, lucide-react, data/skills.js, hooks/useAnimations
  * Main Functions: SkillsSection
  * Side Effects: DOM mousemove listeners per card
- * Last Updated: 2026-06-26 (added stagger reveal, 3D tilt, hover spring)
+ * Last Updated: 2026-12-10 (sync subtitle dengan CV terbaru)
  */
 
 import { motion } from 'framer-motion';
@@ -126,7 +126,7 @@ const SkillsSection = () => {
             letterSpacing: '-0.02em', marginTop: '0.5rem'
           }}>Technical Skills</h2>
           <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
-            Spanning infrastructure, DevOps, databases, networking, and embedded systems
+            Core operations, DevOps automation, observability, databases, cloud, and security
           </p>
         </motion.div>
 

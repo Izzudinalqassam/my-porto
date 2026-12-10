@@ -4,12 +4,12 @@
  * Dependensi: framer-motion, lucide-react, data/education.js, hooks/useAnimations
  * Main Functions: EducationSection, EduCard
  * Side Effects: DOM mousemove listeners per card (cleaned up on leave)
- * Last Updated: 2026-06-26 (added 3D tilt, hover spring, stagger reveals)
+ * Last Updated: 2026-12-10 (tambah credential verification link)
  */
 
 import { motion } from 'framer-motion';
 import { useTilt } from '../../hooks/useAnimations';
-import { GraduationCap, Cloud, ChevronRight, Award, MapPin, Calendar } from 'lucide-react';
+import { GraduationCap, Cloud, ChevronRight, Award, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import education from '../../data/education.js';
 
 const iconMap = {
@@ -135,6 +135,32 @@ function EduCard({ edu, index }) {
               </motion.div>
             ))}
           </div>
+
+          {edu.credentialUrl && (
+            <div style={{ marginBottom: '1rem' }}>
+              <a
+                href={edu.credentialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.74rem',
+                  color: '#60a5fa',
+                  textDecoration: 'none',
+                  padding: '4px 10px',
+                  borderRadius: '5px',
+                  background: 'rgba(96, 165, 250, 0.08)',
+                  border: '1px solid rgba(96, 165, 250, 0.2)'
+                }}
+              >
+                <ExternalLink size={12} />
+                <span>{edu.credentialLabel || 'Verify Credentials'}</span>
+              </a>
+            </div>
+          )}
 
           {/* Skills */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>

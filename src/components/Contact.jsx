@@ -4,11 +4,11 @@
  * Dependensi: framer-motion, lucide-react
  * Main Functions: Contact
  * Side Effects: None
- * Last Updated: 2026-06-26 (update phone number + redesign tech theme)
+ * Last Updated: 2026-12-10 (sync role focus dan tambah Credly profile)
  */
 
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Phone, Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Mail, MapPin, Phone, Github, Linkedin, Award, ExternalLink } from 'lucide-react';
 
 const contactInfo = [
   { icon: Mail, label: 'Email', value: 'izzudin.alqa@gmail.com', href: 'mailto:izzudin.alqa@gmail.com' },
@@ -19,6 +19,7 @@ const contactInfo = [
 const socialLinks = [
   { icon: Github, label: 'GitHub', value: 'github.com/Izzudinalqassam', href: 'https://github.com/Izzudinalqassam' },
   { icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/izzudinalqassam', href: 'https://linkedin.com/in/izzudinalqassam' },
+  { icon: Award, label: 'Credly Badges', value: 'credly.com/users/izzudin-al-qassam', href: 'https://credly.com/users/izzudin-al-qassam' },
 ];
 
 const Contact = () => {
@@ -43,7 +44,7 @@ const Contact = () => {
             marginTop: '0.5rem'
           }}>Get In Touch</h2>
           <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
-            Open to IT Operations, DevOps Engineer, and System Administrator opportunities
+            Seeking DevOps, Site Reliability Engineering, Cloud Operations, System Administration, or IT Operations roles
           </p>
         </motion.div>
 

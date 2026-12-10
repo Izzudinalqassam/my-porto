@@ -4,7 +4,7 @@
  * Dependensi: framer-motion, lucide-react, data/experiences.js, hooks/useAnimations
  * Main Functions: ExperienceSection
  * Side Effects: DOM mousemove listeners (per card, cleaned up on leave)
- * Last Updated: 2026-06-26 (added 3D tilt, timeline line-draw, stagger)
+ * Last Updated: 2026-12-10 (sync subtitle dengan CV terbaru)
  */
 
 import { useRef } from 'react';
@@ -212,7 +212,7 @@ const ExperienceSection = () => {
             marginTop: '0.5rem'
           }}>Professional Experience</h2>
           <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
-            3+ years across IT operations, system administration, and DevOps
+            Hands-on experience across TechOps, Linux system administration, DevOps automation, and IT support
           </p>
         </motion.div>
 
