@@ -1,5 +1,11 @@
 # History
 
+## 2026-12-10 23:28 — Replace Projects section with live GitHub repositories
+- **Status:** done
+- **Diubah:** `src/data/projects.js`, `src/services/github.js`, `src/components/sections/ProjectsSection.jsx`, `SYSTEM_MAP.md` — menghapus proyek statis lama (`Izzudin-API-Codeigniter4`, dll.) dan menggantinya dengan live fetch public GitHub repos (`api.github.com/users/Izzudinalqassam/repos`) + filter bahasa + fallback snapshot 23 repo publik terbaru.
+- **Blocker:** none
+- **Last State / Next Step:** Build terverifikasi; perlu `npm run deploy` agar live di branch `gh-pages`.
+
 ## 2026-12-10 18:20 — Sync portfolio content with latest CV
 - **Status:** done
 - **Diubah:** `src/data/experiences.js`, `src/data/education.js`, `src/data/skills.js`, `src/components/sections/HeroSection.jsx`, `src/components/sections/AboutSection.jsx`, `src/components/sections/ExperienceSection.jsx`, `src/components/sections/EducationSection.jsx`, `src/components/sections/SkillsSection.jsx`, `src/components/Contact.jsx`, `index.html`, `cv_alqa.md`, `SYSTEM_MAP.md` — menyelaraskan seluruh data, metrik, sertifikasi, urutan/tanggal pengalaman, dan ringkasan profil dengan CV terbaru.
