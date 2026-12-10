@@ -3,13 +3,13 @@
  * Caller: App.jsx → about.jsx → AboutSection.jsx
  * Dependensi: framer-motion, lucide-react, hooks/useAnimations
  * Main Functions: AboutSection
- * Side Effects: DOM mousemove listeners per card
- * Last Updated: 2026-12-10 (sync dengan CV terbaru)
+ * Side Effects: None
+ * Last Updated: 2026-12-10 (removed 3D tilt, raised secondary contrast)
  */
 
 import { motion } from 'framer-motion';
 import { Server, Cloud, Code, Activity, ExternalLink } from 'lucide-react';
-import { useTilt, useCountUp } from '../../hooks/useAnimations';
+import { useCountUp } from '../../hooks/useAnimations';
 
 const competencies = [
   {
@@ -60,26 +60,21 @@ function MetricCard({ metric, label, target, suffix = '' }) {
         fontSize: '1.5rem', fontWeight: 700, color: '#00d68f',
         marginBottom: '4px'
       }}>{displayValue}</div>
-      <div style={{ fontSize: '0.75rem', color: '#475569' }}>{label}</div>
+      <div style={{ fontSize: '0.75rem', color: '#8b9cb3' }}>{label}</div>
     </motion.div>
   );
 }
 
-/* Competency card with 3D tilt */
+/* Competency card */
 function CompetencyCard({ comp, index }) {
-  const { tiltRef, style, handleMouseMove, handleMouseLeave } = useTilt(6);
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.09 }}
-      ref={tiltRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="card-tech card-glow-border card-3d"
-      style={{ padding: '1.25rem', ...style }}
+      transition={{ duration: 0.35, delay: index * 0.08 }}
+      className="card-tech"
+      style={{ padding: '1.25rem' }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
         <motion.div

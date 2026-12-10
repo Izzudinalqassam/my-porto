@@ -1,15 +1,16 @@
 /**
  * Tujuan: Navigation bar — fixed, scroll-aware, tech-themed
  * Caller: App.jsx
- * Dependensi: framer-motion, react-router-dom
+ * Dependensi: framer-motion, lucide-react, ui/CommandPalette
  * Main Functions: Navbar
- * Side Effects: window scroll event listener
- * Last Updated: 2026-06-26 (redesign tech theme)
+ * Side Effects: window scroll & keyboard (Ctrl/Cmd+K) event listeners
+ * Last Updated: 2026-12-10 (added sticky Resume.pdf button + Ctrl+K CommandPalette)
  */
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Terminal } from 'lucide-react';
+import { Menu, X, Terminal, Download } from 'lucide-react';
+import CommandPalette from './ui/CommandPalette';
 
 const navItems = [
   { name: 'About', id: 'about' },
@@ -24,6 +25,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -40,8 +42,19 @@ export default function Navbar() {
       }
     };
 
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   const handleClick = (e, id) => {
@@ -99,7 +112,7 @@ export default function Navbar() {
                 color: '#00d68f',
                 letterSpacing: '0.05em'
               }}>
-                izzudin<span style={{ color: '#475569' }}>@alqa</span>
+                izzudin<span style={{ color: '#8b9cb3' }}>@alqa</span>
               </span>
             </a>
 
@@ -115,7 +128,7 @@ export default function Navbar() {
                     fontSize: '0.78rem',
                     fontWeight: 500,
                     color: activeSection === item.id ? '#00d68f' : '#94a3b8',
-                    padding: '6px 14px',
+                    padding: '6px 12px',
                     borderRadius: '4px',
                     textDecoration: 'none',
                     transition: 'color 0.2s ease',
@@ -134,6 +147,51 @@ export default function Navbar() {
                   {item.name}
                 </a>
               ))}
+            </div>
+
+            {/* Desktop Quick Actions */}
+            <div className="nav-actions-desktop">
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                title="Open Command Palette (Ctrl+K)"
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.72rem',
+                  color: '#8b9cb3',
+                  background: 'rgba(17, 27, 46, 0.8)',
+                  border: '1px solid rgba(148, 163, 184, 0.18)',
+                  borderRadius: '5px',
+                  padding: '5px 9px',
+                  cursor: 'pointer',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <span style={{ color: '#00d68f' }}>$_</span>
+                <span>Ctrl K</span>
+              </button>
+              <a
+                href="/my-porto/resumes/GENERAL_CV_ALQA.pdf"
+                download
+                style={{
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
+                  color: '#080d18',
+                  background: '#00d68f',
+                  borderRadius: '5px',
+                  padding: '6px 10px',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '5px'
+                }}
+              >
+                <Download size={12} />
+                <span>Resume.pdf</span>
+              </a>
             </div>
 
             {/* Mobile Menu Toggle */}
@@ -185,9 +243,52 @@ export default function Navbar() {
                 {activeSection === item.id ? '› ' : '  '}{item.name}
               </a>
             ))}
+            <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+              <button
+                type="button"
+                onClick={() => { setMobileOpen(false); setCmdOpen(true); }}
+                style={{
+                  flex: 1,
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.75rem',
+                  color: '#e2e8f0',
+                  background: 'rgba(17, 27, 46, 0.9)',
+                  border: '1px solid rgba(148, 163, 184, 0.2)',
+                  borderRadius: '5px',
+                  padding: '8px 10px',
+                  cursor: 'pointer'
+                }}
+              >
+                $_ Command Palette
+              </button>
+              <a
+                href="/my-porto/resumes/GENERAL_CV_ALQA.pdf"
+                download
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  flex: 1,
+                  fontFamily: "'JetBrains Mono', monospace",
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  color: '#080d18',
+                  background: '#00d68f',
+                  borderRadius: '5px',
+                  padding: '8px 10px',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Download size={13} /> Resume.pdf
+              </a>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
     </>
   );
 }

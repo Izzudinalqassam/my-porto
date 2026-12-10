@@ -1,5 +1,12 @@
-// App.jsx
-import { useState } from 'react';
+/**
+ * Tujuan: Root router dan layout utama portofolio Izzudin Alqassam
+ * Caller: src/main.jsx
+ * Dependensi: react-router-dom, components/*, pages/*
+ * Main Functions: Portfolio, App
+ * Side Effects: None
+ * Last Updated: 2026-12-10 (hide off-topic Web3/Prompt articles from home landing)
+ */
+
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Navbar from './components/Navbar';
@@ -10,26 +17,22 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Contact from './components/Contact';
 import About from './components/about';
-import Articles from './components/Articles';
 import ArticlesPage from './pages/ArticlesPage';
 import ArticleDetail from './pages/ArticleDetail';
 
 function Portfolio() {
-  const [darkMode] = useState(true);
-  
   return (
     <div style={{ minHeight: '100vh', background: '#080d18', color: '#e2e8f0', overflowX: 'hidden' }}>
       <Navbar />
       <main className="overflow-hidden w-full" style={{
         scrollbarWidth: 'none',
-        'msOverflowStyle': 'none'
+        msOverflowStyle: 'none'
       }}>
-        <Hero />  
+        <Hero />
         <About />
         <Experience />
         <Education />
         <Projects />
-        <Articles />
         <Skills />
         <Contact />
       </main>

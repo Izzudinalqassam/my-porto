@@ -1,17 +1,27 @@
 /**
- * Tujuan: Experience timeline section — clean tech-styled professional history + 3D card tilt
+ * Tujuan: Experience timeline section — Industrial Ops timeline dengan highlighted impact metrics
  * Caller: App.jsx → experiences.jsx → ExperienceSection.jsx
- * Dependensi: framer-motion, lucide-react, data/experiences.js, hooks/useAnimations
- * Main Functions: ExperienceSection
- * Side Effects: DOM mousemove listeners (per card, cleaned up on leave)
- * Last Updated: 2026-12-10 (sync subtitle dengan CV terbaru)
+ * Dependensi: framer-motion, lucide-react, data/experiences.js
+ * Main Functions: ExperienceSection, ExpCard
+ * Side Effects: None
+ * Last Updated: 2026-12-10 (removed 3D tilt, bolded metrics, raised secondary contrast)
  */
 
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { MapPin, Calendar, ChevronRight } from 'lucide-react';
-import { useTilt } from '../../hooks/useAnimations';
 import experiences from '../../data/experiences.js';
+
+const METRIC_PATTERN = /(100\+|20\+|10\+|24\/7|about 50%|~50%|Most Active Student with the Highest Academic Performance)/g;
+
+function renderAchievementWithHighlights(text) {
+  const parts = text.split(METRIC_PATTERN);
+  return parts.map((part, idx) => (
+    idx % 2 === 1
+      ? <strong key={idx} className="metric-highlight">{part}</strong>
+      : part
+  ));
+}
 
 const levelColor = {
   'Contract': '#00d68f',
@@ -36,17 +46,14 @@ function TimelineLine() {
       transformOrigin: 'top',
       transform: isInView ? 'scaleY(1)' : 'scaleY(0)',
       transition: 'transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)',
-      display: 'none',
     }}
     className="timeline-line-desktop"
     />
   );
 }
 
-/* Experience card with 3D tilt */
+/* Experience card */
 function ExpCard({ exp, index, isPresent, accentColor }) {
-  const { tiltRef, style, handleMouseMove, handleMouseLeave } = useTilt(5);
-
   return (
     <motion.div
       key={exp.id}
@@ -77,17 +84,14 @@ function ExpCard({ exp, index, isPresent, accentColor }) {
             width: '8px', height: '8px', borderRadius: '50%', background: '#00d68f',
           }} />
         ) : (
-          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#475569' }} />
+          <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#8b9cb3' }} />
         )}
       </motion.div>
 
-      {/* 3D tilt card */}
+      {/* Card */}
       <div
-        ref={tiltRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        className="card-tech card-glow-border card-3d"
-        style={{ flex: 1, padding: '1.25rem 1.5rem', ...style }}
+        className="card-tech"
+        style={{ flex: 1, padding: '1.25rem 1.5rem' }}
       >
         {/* Header */}
         <div style={{
@@ -142,20 +146,20 @@ function ExpCard({ exp, index, isPresent, accentColor }) {
           <span style={{
             display: 'flex', alignItems: 'center', gap: '5px',
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.72rem', color: '#475569'
+            fontSize: '0.72rem', color: '#8b9cb3'
           }}>
             <Calendar size={11} /> {exp.period}
           </span>
           <span style={{
             display: 'flex', alignItems: 'center', gap: '5px',
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.72rem', color: '#475569'
+            fontSize: '0.72rem', color: '#8b9cb3'
           }}>
             <MapPin size={11} /> {exp.location}
           </span>
         </div>
 
-        {/* Achievements — stagger on card hover */}
+        {/* Achievements — highlighted impact metrics */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', marginBottom: '1rem' }}>
           {exp.achievements.map((ach, j) => (
             <motion.div
@@ -167,7 +171,9 @@ function ExpCard({ exp, index, isPresent, accentColor }) {
               style={{ display: 'flex', gap: '8px', alignItems: 'flex-start' }}
             >
               <ChevronRight size={13} color="#00d68f" style={{ flexShrink: 0, marginTop: '3px' }} />
-              <span style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.6 }}>{ach}</span>
+              <span style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: 1.6 }}>
+                {renderAchievementWithHighlights(ach)}
+              </span>
             </motion.div>
           ))}
         </div>
@@ -211,7 +217,7 @@ const ExperienceSection = () => {
             letterSpacing: '-0.02em',
             marginTop: '0.5rem'
           }}>Professional Experience</h2>
-          <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
+          <p style={{ color: '#8b9cb3', fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Hands-on experience across TechOps, Linux system administration, DevOps automation, and IT support
           </p>
         </motion.div>

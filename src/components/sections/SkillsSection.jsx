@@ -1,10 +1,10 @@
 /**
  * Tujuan: Skills section — technical skills showcase dengan animasi stagger + 3D tilt
  * Caller: App.jsx → Skills.jsx → SkillsSection.jsx
- * Dependensi: framer-motion, lucide-react, data/skills.js, hooks/useAnimations
+ * Dependensi: framer-motion, lucide-react, data/skills.js
  * Main Functions: SkillsSection
- * Side Effects: DOM mousemove listeners per card
- * Last Updated: 2026-12-10 (sync subtitle dengan CV terbaru)
+ * Side Effects: None
+ * Last Updated: 2026-12-10 (removed 3D tilt, raised secondary contrast)
  */
 
 import { motion } from 'framer-motion';
@@ -12,7 +12,6 @@ import {
   Server, GitBranch, Activity, Database, Code2,
   Cloud, Shield, Cpu
 } from 'lucide-react';
-import { useTilt } from '../../hooks/useAnimations';
 import skills from '../../data/skills.js';
 
 const iconMap = { Server, GitBranch, Activity, Database, Code2, Cloud, Shield, Cpu };
@@ -38,20 +37,16 @@ const itemVariant = {
   }
 };
 
-/* Skill category card with 3D tilt */
+/* Skill category card */
 function SkillCard({ category, index }) {
   const IconComponent = iconMap[category.icon] || Code2;
   const accent = accentColors[index % accentColors.length];
-  const { tiltRef, style, handleMouseMove, handleMouseLeave } = useTilt(5);
 
   return (
     <motion.div
       variants={itemVariant}
-      ref={tiltRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="card-tech card-glow-border card-3d"
-      style={{ padding: '1.25rem', ...style }}
+      className="card-tech"
+      style={{ padding: '1.25rem' }}
     >
       {/* Category header */}
       <div style={{
@@ -125,7 +120,7 @@ const SkillsSection = () => {
             fontWeight: 700, color: '#e2e8f0',
             letterSpacing: '-0.02em', marginTop: '0.5rem'
           }}>Technical Skills</h2>
-          <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
+          <p style={{ color: '#8b9cb3', fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Core operations, DevOps automation, observability, databases, cloud, and security
           </p>
         </motion.div>
@@ -181,7 +176,7 @@ const SkillsSection = () => {
                   ●
                 </motion.span>
                 <span style={{ fontSize: '0.85rem', color: '#e2e8f0', fontWeight: 500 }}>{lang.name}</span>
-                <span style={{ fontSize: '0.78rem', color: '#475569' }}>{lang.level}</span>
+                <span style={{ fontSize: '0.78rem', color: '#8b9cb3' }}>{lang.level}</span>
               </motion.div>
             ))}
           </div>

@@ -3,12 +3,11 @@
  * Caller: App.jsx → education.jsx → EducationSection.jsx
  * Dependensi: framer-motion, lucide-react, data/education.js, hooks/useAnimations
  * Main Functions: EducationSection, EduCard
- * Side Effects: DOM mousemove listeners per card (cleaned up on leave)
- * Last Updated: 2026-12-10 (tambah credential verification link)
+ * Side Effects: None
+ * Last Updated: 2026-12-10 (removed 3D tilt, raised secondary contrast)
  */
 
 import { motion } from 'framer-motion';
-import { useTilt } from '../../hooks/useAnimations';
 import { GraduationCap, Cloud, ChevronRight, Award, MapPin, Calendar, ExternalLink } from 'lucide-react';
 import education from '../../data/education.js';
 
@@ -17,23 +16,19 @@ const iconMap = {
   Cloud: Cloud,
 };
 
-/* Separate component so useTilt hook is valid per card */
+/* Education card */
 function EduCard({ edu, index }) {
   const IconComponent = iconMap[edu.icon] || GraduationCap;
   const isRecent = edu.period.includes('2026');
-  const { tiltRef, style, handleMouseMove, handleMouseLeave } = useTilt(4);
 
   return (
     <motion.div
-      ref={tiltRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, delay: index * 0.12 }}
-      className="card-tech card-glow-border card-3d"
-      style={{ padding: '1.5rem 1.75rem', ...style }}
+      transition={{ duration: 0.35, delay: index * 0.1 }}
+      className="card-tech"
+      style={{ padding: '1.5rem 1.75rem' }}
     >
       <div style={{ display: 'flex', gap: '1rem', alignItems: 'flex-start' }}>
         {/* Icon */}
@@ -93,14 +88,14 @@ function EduCard({ edu, index }) {
             <span style={{
               display: 'flex', alignItems: 'center', gap: '5px',
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '0.72rem', color: '#475569'
+              fontSize: '0.72rem', color: '#8b9cb3'
             }}>
               <Calendar size={11} /> {edu.period}
             </span>
             <span style={{
               display: 'flex', alignItems: 'center', gap: '5px',
               fontFamily: "'JetBrains Mono', monospace",
-              fontSize: '0.72rem', color: '#475569'
+              fontSize: '0.72rem', color: '#8b9cb3'
             }}>
               <MapPin size={11} /> {edu.location}
             </span>

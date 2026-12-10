@@ -1,0 +1,13 @@
+# DESIGN_DIRECTION.md
+- Brand personality: Reliable, pragmatic, systems-minded TechOps & DevOps engineer who operates real production Linux infrastructure.
+- Target mood: Industrial Ops / SRE Control Plane — crisp telemetry panels, calm authority, zero visual clutter.
+- Visual keywords: observability dashboard, Linux MOTD, hairline borders, high-contrast monospace telemetry, emerald operational status.
+- Anti-keywords: AI SaaS gradient blobs, glassmorphism orbs, 3D card tilt gimmicks, shimmer rainbow headings, low-contrast grey-on-navy text.
+- Color direction: `#080d18` deep slate base, `#0e1628` control surface, `#111b2e` card surface, `#f8fafc` primary headings, `#94a3b8` body text, `#8b9cb3` secondary metadata, `#00d68f` operational status accent, `#60a5fa` telemetry blue, `#f59e0b` highlight amber.
+- Typography direction: `Inter` for readable narrative and bullet points; `JetBrains Mono` for system labels, telemetry rows, badges, and command palette actions.
+- Layout style: Asymmetric 2-column Hero (value pitch left + Ops Telemetry panel right), clean single-column timeline for Experience, structured 3-column grid for Featured Case Studies, filterable GitHub repository grid.
+- Component style: Hairline `1px` borders (`rgba(148, 163, 184, 0.14)`), subtle left emerald bar on hover, crisp status pills, accessible keyboard-first Command Palette (`Ctrl+K`).
+- Motion style: Fast `150ms–200ms` CSS hover transitions and restrained entrance reveals; no continuous floating badges or 3D perspective tilt on reading cards.
+- Icon/illustration style: `lucide-react` outline UI icons paired with Devicon official stack logos in the Hero strip.
+- Do-not-use list: Blurred ambient background blobs, floating terminal badges overlapping text, shimmer text gradients, 3D mouse-tilt on text-heavy cards, off-topic Web3/Prompt articles on the landing page.
+- Accessibility notes: Secondary text raised to `#8b9cb3` on `#080d18` / `#111b2e`, keyboard-navigable Command Palette (`role="dialog"`, `aria-modal="true"`, Arrow/Enter/Escape), `prefers-reduced-motion` support preserved.

@@ -1,13 +1,43 @@
 /**
- * Tujuan: Snapshot fallback daftar public repositories GitHub Izzudin Alqassam
+ * Tujuan: Snapshot fallback daftar public repositories GitHub Izzudin Alqassam + Featured Case Studies
  * Caller: src/services/github.js, src/components/sections/ProjectsSection.jsx, src/data/index.js
  * Dependensi: -
- * Main Functions: GITHUB_USERNAME, projects (array)
+ * Main Functions: GITHUB_USERNAME, featuredCaseStudies (array), projects (array)
  * Side Effects: None
- * Last Updated: 2026-12-10 (replace old projects with real GitHub repositories snapshot)
+ * Last Updated: 2026-12-10 (added featuredCaseStudies)
  */
 
 export const GITHUB_USERNAME = 'Izzudinalqassam';
+
+export const featuredCaseStudies = [
+  {
+    id: 'cs-ansible',
+    category: 'INFRASTRUCTURE AUTOMATION',
+    title: 'Ansible Multi-Container Deployment',
+    impact: '20+ Docker services · 100+ servers',
+    summary: 'Replaced manual server provisioning with idempotent Ansible playbooks to keep Docker Compose configurations consistent across production client hosts.',
+    stack: ['Ansible', 'Docker', 'Docker Compose', 'Linux'],
+    githubUrl: 'https://github.com/Izzudinalqassam/ansible-rosemary'
+  },
+  {
+    id: 'cs-observability',
+    category: 'MONITORING & OBSERVABILITY',
+    title: 'Centralized Infra & App Telemetry',
+    impact: '100+ components · 24/7 RCA',
+    summary: 'Deployed Prometheus, Node Exporter, Grafana, and SigNoz dashboards to surface workload anomalies early and speed up production root-cause analysis.',
+    stack: ['Prometheus', 'Grafana', 'SigNoz', 'Node Exporter'],
+    githubUrl: 'https://github.com/Izzudinalqassam/techops-dashboards'
+  },
+  {
+    id: 'cs-iot-ehs',
+    category: 'FULL-STACK & IOT',
+    title: 'RFID Workforce & EHS Reporting System',
+    impact: '~50% less manual entry · 100+ personnel',
+    summary: 'Built a real-time ESP8266 + RFID attendance/vehicle tracker backed by a 10+ table MySQL schema alongside an internal EHS reporting portal.',
+    stack: ['PHP', 'MySQL', 'ESP8266', 'RFID'],
+    githubUrl: 'https://github.com/Izzudinalqassam/EHS-System'
+  }
+];
 
 const projects = [
   {

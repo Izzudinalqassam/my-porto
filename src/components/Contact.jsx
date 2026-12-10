@@ -4,7 +4,7 @@
  * Dependensi: framer-motion, lucide-react
  * Main Functions: Contact
  * Side Effects: None
- * Last Updated: 2026-12-10 (sync role focus dan tambah Credly profile)
+ * Last Updated: 2026-12-10 (raised secondary text contrast)
  */
 
 import { motion } from 'framer-motion';
@@ -43,7 +43,7 @@ const Contact = () => {
             letterSpacing: '-0.02em',
             marginTop: '0.5rem'
           }}>Get In Touch</h2>
-          <p style={{ color: '#475569', fontSize: '0.9rem', marginTop: '0.5rem' }}>
+          <p style={{ color: '#8b9cb3', fontSize: '0.9rem', marginTop: '0.5rem' }}>
             Seeking DevOps, Site Reliability Engineering, Cloud Operations, System Administration, or IT Operations roles
           </p>
         </motion.div>
@@ -81,7 +81,7 @@ const Contact = () => {
                   <div>
                     <div style={{
                       fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: '0.65rem', color: '#475569', marginBottom: '2px',
+                      fontSize: '0.65rem', color: '#8b9cb3', marginBottom: '2px',
                       textTransform: 'uppercase', letterSpacing: '0.08em'
                     }}>{info.label}</div>
                     {info.href ? (
@@ -120,7 +120,7 @@ const Contact = () => {
                 <div style={{ fontSize: '0.8rem', color: '#00d68f', fontWeight: 600 }}>
                   Available for Opportunities
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#475569' }}>
+                <div style={{ fontSize: '0.72rem', color: '#8b9cb3' }}>
                   Full-time · Remote · Hybrid
                 </div>
               </div>
@@ -168,13 +168,13 @@ const Contact = () => {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                       <social.icon size={15} color="#94a3b8" />
                       <div>
-                        <div style={{ fontSize: '0.65rem', color: '#475569', fontFamily: "'JetBrains Mono', monospace" }}>
+                        <div style={{ fontSize: '0.65rem', color: '#8b9cb3', fontFamily: "'JetBrains Mono', monospace" }}>
                           {social.label}
                         </div>
                         <div style={{ fontSize: '0.82rem', color: '#e2e8f0' }}>{social.value}</div>
                       </div>
                     </div>
-                    <ExternalLink size={13} color="#475569" />
+                    <ExternalLink size={13} color="#8b9cb3" />
                   </a>
                 ))}
               </div>
@@ -212,7 +212,7 @@ const Contact = () => {
         >
           <p style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.72rem', color: '#2d3748'
+            fontSize: '0.72rem', color: '#8b9cb3'
           }}>
             © 2026 Izzudin Alqassam · Built with React + Vite
           </p>

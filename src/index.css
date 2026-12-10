@@ -3,7 +3,7 @@
  * Design Thesis: Terminal/CLI aesthetic + clean grid layout
  * Color: Dark navy (#0a0f1e) + emerald green (#00d68f) + slate
  * Typography: JetBrains Mono untuk label/badge, Inter untuk body
- * Last Updated: 2026-06-26
+ * Last Updated: 2026-12-10
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -16,8 +16,8 @@
   --bg-card: #111b2e;
   --bg-card-hover: #162035;
   --border-subtle: rgba(0, 214, 143, 0.08);
-  --border-accent: rgba(0, 214, 143, 0.25);
-  --border-line: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(0, 214, 143, 0.28);
+  --border-line: rgba(148, 163, 184, 0.14);
   
   --color-primary: #00d68f;    /* emerald terminal green */
   --color-primary-dim: rgba(0, 214, 143, 0.15);
@@ -26,7 +26,7 @@
   
   --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
-  --text-muted: #475569;
+  --text-muted: #8b9cb3;
   --text-terminal: #00d68f;
   
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -327,6 +327,12 @@ nav {
   align-items: center;
 }
 
+.nav-actions-desktop {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
 /* Hamburger button — visible only on mobile */
 .nav-hamburger {
   display: flex;
@@ -339,8 +345,43 @@ nav {
   padding: 4px;
 }
 
+/* Hero 2-column grid */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.9fr);
+    gap: 2.75rem;
+  }
+}
+
+/* Experience timeline line */
+.timeline-line-desktop {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .timeline-line-desktop {
+    display: block;
+  }
+}
+
+/* Bolded impact metrics inside experience bullets */
+.metric-highlight {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
 @media (min-width: 768px) {
   .nav-desktop-menu {
+    display: flex;
+  }
+  .nav-actions-desktop {
     display: flex;
   }
   .nav-hamburger {
